@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lok Virasat - Discover India's Cultural Heritage</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">Lok Virasat</h1>
+            <nav class="nav">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="demo.html" class="nav-link">🎙️ AI Voice Demo</a>
+                <a href="artisan-register.html" class="nav-link">Register as Artisan</a>
+                <a href="#" class="nav-link">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h2 class="hero-title">Discover India's Cultural Heritage</h2>
+                <p class="hero-description">
+                    Explore unique local products, traditional crafts, and cultural skills 
+                    from every district across India. Preserving heritage, empowering artisans.
+                </p>
+                <div style="margin-top: 2rem;">
+                    <a href="demo.html" style="display: inline-block; padding: 1rem 2rem; background-color: white; color: #d84315; text-decoration: none; border-radius: 6px; font-weight: bold; transition: all 0.3s;">
+                        🎙️ Try AI Voice Demo
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="container">
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Search districts or products..."
+                    >
+                    <button class="search-button" onclick="handleSearch()">Search</button>
+                </div>
+                <div id="searchResults" class="search-results"></div>
+            </div>
+        </section>
+
+        <!-- Districts Section -->
+        <section class="districts-section">
+            <div class="container">
+                <h3 class="section-title">Explore by District</h3>
+                <div id="districtsList" class="districts-grid"></div>
+            </div>
+        </section>
+
+        <!-- Artisan CTA Section -->
+        <section class="artisan-cta-section">
+            <div class="container">
+                <div class="artisan-cta-card">
+                    <div class="cta-content">
+                        <h3 class="cta-title">Are You a Traditional Artisan?</h3>
+                        <p class="cta-description">
+                            Register your craft and gain visibility for your traditional skills. 
+                            Connect with cultural enthusiasts and access opportunities for recognition and growth.
+                        </p>
+                        <a href="artisan-register.html" class="cta-button-large">
+                            Register as Artisan →
+                        </a>
+                    </div>
+                    <div class="cta-benefits">
+                        <div class="benefit-item">✓ Free Registration</div>
+                        <div class="benefit-item">✓ Nationwide Visibility</div>
+                        <div class="benefit-item">✓ Government Linkages</div>
+                        <div class="benefit-item">✓ Cultural Recognition</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Lok Virasat. Preserving India's Cultural Heritage.</p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

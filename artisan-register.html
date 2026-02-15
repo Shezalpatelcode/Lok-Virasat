@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artisan Registration - Lok Virasat</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">Lok Virasat</h1>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="demo.html" class="nav-link">🎙️ AI Voice Demo</a>
+                <a href="artisan-register.html" class="nav-link active">Register as Artisan</a>
+                <a href="#" class="nav-link">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero" style="padding: 2rem 0;">
+            <div class="container">
+                <h2 class="hero-title" style="font-size: 2rem;">Register as an Artisan</h2>
+                <p class="hero-description" style="font-size: 1rem;">
+                    Showcase your traditional skills and gain visibility for your craft
+                </p>
+            </div>
+        </section>
+
+        <!-- Registration Form Section -->
+        <section class="registration-section">
+            <div class="container">
+                <div class="registration-card">
+                    <div class="registration-info">
+                        <h3>Why Register?</h3>
+                        <ul class="benefits-list">
+                            <li>✓ Gain visibility for your traditional craft</li>
+                            <li>✓ Connect with cultural enthusiasts and researchers</li>
+                            <li>✓ Potential linkage with government welfare schemes</li>
+                            <li>✓ Opportunities for export programs and cultural initiatives</li>
+                            <li>✓ Preserve and promote India's cultural heritage</li>
+                        </ul>
+                        <div class="disclaimer">
+                            <strong>Note:</strong> This platform is for visibility and recognition only. 
+                            We do not process payments or commercial transactions.
+                        </div>
+                    </div>
+
+                    <form id="artisanForm" class="artisan-form">
+                        <h3>Registration Form</h3>
+                        
+                        <div class="form-group">
+                            <label for="artisanName">Full Name <span class="required">*</span></label>
+                            <input 
+                                type="text" 
+                                id="artisanName" 
+                                name="name" 
+                                required 
+                                placeholder="Enter your full name"
+                                class="form-input"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="artisanDistrict">District <span class="required">*</span></label>
+                            <select 
+                                id="artisanDistrict" 
+                                name="district" 
+                                required 
+                                class="form-input"
+                            >
+                                <option value="">Select your district</option>
+                                <option value="1">Varanasi, Uttar Pradesh</option>
+                                <option value="2">Jaipur, Rajasthan</option>
+                                <option value="3">Mysuru, Karnataka</option>
+                                <option value="4">Kutch, Gujarat</option>
+                                <option value="5">Thanjavur, Tamil Nadu</option>
+                                <option value="6">Kolkata, West Bengal</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="skillType">Skill / Craft Type <span class="required">*</span></label>
+                            <input 
+                                type="text" 
+                                id="skillType" 
+                                name="skillType" 
+                                required 
+                                placeholder="e.g., Silk Weaving, Pottery, Block Printing"
+                                class="form-input"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description of Your Work <span class="required">*</span></label>
+                            <textarea 
+                                id="description" 
+                                name="description" 
+                                required 
+                                rows="5"
+                                placeholder="Describe your traditional craft, techniques, and experience..."
+                                class="form-input"
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactPhone">Phone Number <span class="required">*</span></label>
+                            <input 
+                                type="tel" 
+                                id="contactPhone" 
+                                name="phone" 
+                                required 
+                                placeholder="Enter your phone number"
+                                class="form-input"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address (Optional)</label>
+                            <input 
+                                type="email" 
+                                id="contactEmail" 
+                                name="email" 
+                                placeholder="Enter your email address"
+                                class="form-input"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="experience">Years of Experience (Optional)</label>
+                            <input 
+                                type="number" 
+                                id="experience" 
+                                name="experience" 
+                                min="0" 
+                                max="80"
+                                placeholder="Years practicing your craft"
+                                class="form-input"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="familyTradition">Family Tradition Background (Optional)</label>
+                            <textarea 
+                                id="familyTradition" 
+                                name="familyTradition" 
+                                rows="3"
+                                placeholder="Tell us about your family's heritage in this craft..."
+                                class="form-input"
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" required> 
+                                I consent to my profile being published on Lok Virasat for visibility and recognition purposes
+                            </label>
+                        </div>
+
+                        <button type="submit" class="submit-button">
+                            Register as Artisan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Lok Virasat. Preserving India's Cultural Heritage.</p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="artisan-register.js"></script>
+</body>
+</html>

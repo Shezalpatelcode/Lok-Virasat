@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product - Lok Virasat</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">Lok Virasat</h1>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="demo.html" class="nav-link">🎙️ AI Voice Demo</a>
+                <a href="artisan-register.html" class="nav-link">Register as Artisan</a>
+                <a href="#" class="nav-link">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Breadcrumb -->
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="index.html">Home</a> / 
+                <a href="#" id="districtLink">District</a> / 
+                <span id="productName">Product</span>
+            </nav>
+        </div>
+
+        <!-- Product Details -->
+        <section class="product-details">
+            <div class="container">
+                <div class="product-content">
+                    <div class="product-image-container">
+                        <img id="productImage" src="" alt="" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <h2 id="productTitle" class="page-title"></h2>
+                        <p class="product-meta">
+                            <strong>District:</strong> <span id="productDistrict"></span>
+                        </p>
+                        <button class="narration-button" onclick="playNarration()">
+                            🔊 Play Voice Description
+                        </button>
+                        <p class="narration-info">
+                            <small>🎙️ AI-powered voice narration</small>
+                        </p>
+                        
+                        <h3 class="subsection-title">Description</h3>
+                        <p id="productDescription" class="product-text"></p>
+                        
+                        <h3 class="subsection-title">Cultural Context</h3>
+                        <p id="productContext" class="product-text"></p>
+                    </div>
+                </div>
+                
+                <!-- Artisans Section -->
+                <div class="artisans-section">
+                    <h3 class="artisans-section-title">Meet the Artisans</h3>
+                    <p class="artisans-intro">
+                        This traditional craft is practiced by skilled artisans who have preserved these techniques for generations. 
+                        Connect with them to learn more or express your interest in their work.
+                    </p>
+                    
+                    <div id="artisansList" class="artisans-grid"></div>
+                    
+                    <div class="connect-to-buy-section">
+                        <div class="connect-card">
+                            <h4 class="connect-title">🤝 Connect to Buy</h4>
+                            <p class="connect-description">
+                                Express your interest in this traditional craft. Select an artisan and we'll help you connect with them. 
+                                <strong>Note:</strong> This is a non-transactional platform. No payments are processed here.
+                            </p>
+                            
+                            <form id="connectForm" class="connect-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="buyerName">Your Name <span class="required">*</span></label>
+                                        <input type="text" id="buyerName" required class="form-input" placeholder="Enter your name">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="buyerContact">Contact Number <span class="required">*</span></label>
+                                        <input type="tel" id="buyerContact" required class="form-input" placeholder="Enter your phone number">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="selectArtisan">Select Artisan <span class="required">*</span></label>
+                                    <select id="selectArtisan" required class="form-input">
+                                        <option value="">Choose an artisan to connect with</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="buyerMessage">Message (Optional)</label>
+                                    <textarea id="buyerMessage" class="form-input" rows="3" placeholder="Tell the artisan about your interest..."></textarea>
+                                </div>
+                                
+                                <div class="ethical-notice">
+                                    <p>
+                                        ✓ Fair artisan representation<br>
+                                        ✓ Direct connection with craftspeople<br>
+                                        ✓ Supporting heritage preservation<br>
+                                        ✓ Ethical commerce discovery
+                                    </p>
+                                </div>
+                                
+                                <button type="submit" class="connect-button">
+                                    Send Connection Request
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Lok Virasat. Preserving India's Cultural Heritage.</p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="product.js"></script>
+</body>
+</html>

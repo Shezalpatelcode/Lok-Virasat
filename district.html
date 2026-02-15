@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>District - Lok Virasat</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">Lok Virasat</h1>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="demo.html" class="nav-link">🎙️ AI Voice Demo</a>
+                <a href="artisan-register.html" class="nav-link">Register as Artisan</a>
+                <a href="#" class="nav-link">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Breadcrumb -->
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="index.html">Home</a> / <span id="districtName">District</span>
+            </nav>
+        </div>
+
+        <!-- District Details -->
+        <section class="district-details">
+            <div class="container">
+                <h2 id="districtTitle" class="page-title"></h2>
+                <p id="districtDescription" class="district-description"></p>
+                <button class="narration-button" onclick="playNarration()">
+                    🔊 Play Voice Description
+                </button>
+                <p class="narration-info">
+                    <small>🎙️ AI-powered voice narration using browser text-to-speech</small>
+                </p>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="products-section">
+            <div class="container">
+                <h3 class="section-title">Cultural Products & Skills</h3>
+                <div id="productsList" class="products-grid"></div>
+                <div id="emptyMessage" class="empty-message" style="display: none;">
+                    No products available for this district yet.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Lok Virasat. Preserving India's Cultural Heritage.</p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="district.js"></script>
+</body>
+</html>

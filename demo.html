@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Voice Demo - Lok Virasat</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .demo-hero {
+            background: linear-gradient(135deg, #ff6f00 0%, #d84315 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .demo-section {
+            background-color: white;
+            padding: 3rem 0;
+        }
+        
+        .demo-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #f9f9f9;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .demo-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .demo-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .demo-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .demo-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 1.5rem;
+        }
+        
+        .demo-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .demo-button {
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            background-color: #ff6f00;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(255, 111, 0, 0.3);
+        }
+        
+        .demo-button:hover {
+            background-color: #e65100;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 111, 0, 0.4);
+        }
+        
+        .demo-button.playing {
+            background-color: #4caf50;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .voice-indicator {
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .voice-indicator.active {
+            display: flex;
+        }
+        
+        .wave {
+            width: 8px;
+            height: 30px;
+            background-color: #4caf50;
+            margin: 0 2px;
+            animation: wave 1s infinite ease-in-out;
+        }
+        
+        .wave:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+        
+        .wave:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+        
+        .wave:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+        
+        @keyframes wave {
+            0%, 100% {
+                height: 10px;
+            }
+            50% {
+                height: 30px;
+            }
+        }
+        
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-text {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        .cta-section {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid #e0e0e0;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background-color: #d84315;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            background-color: #bf360c;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">Lok Virasat</h1>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="demo.html" class="nav-link active">AI Voice Demo</a>
+                <a href="#" class="nav-link">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Demo Hero -->
+    <section class="demo-hero">
+        <div class="container">
+            <h2 class="hero-title">🎙️ AI Voice Narration Demo</h2>
+            <p class="hero-description">
+                Experience how AI brings India's cultural heritage to life through voice
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Demo Section -->
+    <section class="demo-section">
+        <div class="container">
+            <div class="demo-card">
+                <h3 class="demo-title">Varanasi - The Spiritual Capital</h3>
+                <p class="demo-subtitle">Click the button below to hear the AI narration</p>
+                
+                <div class="demo-content">
+                    <p class="demo-text" id="demoText">
+                        Varanasi, one of the world's oldest living cities, is renowned for its spiritual 
+                        significance and rich cultural heritage. The city is famous for its silk weaving 
+                        tradition, classical music, and ancient temples along the Ganges River. For over 
+                        3000 years, Varanasi has been a center of learning, spirituality, and artistic 
+                        excellence. The city's artisans continue to practice traditional crafts passed 
+                        down through generations, including the world-famous Banarasi silk weaving, 
+                        tabla making, and brass metalwork. Walking through the narrow lanes of Varanasi 
+                        is like stepping back in time, where every corner tells a story of India's 
+                        magnificent cultural legacy.
+                    </p>
+                </div>
+                
+                <div class="demo-controls">
+                    <button class="demo-button" id="playButton" onclick="playDemoNarration()">
+                        🔊 Play AI Voice Narration
+                    </button>
+                    
+                    <div class="voice-indicator" id="voiceIndicator">
+                        <span>🎙️ AI Speaking:</span>
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                    </div>
+                    
+                    <p style="color: #666; font-size: 0.9rem; margin-top: 1rem;">
+                        💡 Using browser's built-in text-to-speech technology
+                    </p>
+                </div>
+                
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">🌐</div>
+                        <div class="feature-text">Works in all modern browsers</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🎯</div>
+                        <div class="feature-text">Natural voice quality</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-text">Instant playback</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">♿</div>
+                        <div class="feature-text">Accessibility friendly</div>
+                    </div>
+                </div>
+                
+                <div class="cta-section">
+                    <h4 style="margin-bottom: 1rem; color: #333;">Explore More Districts</h4>
+                    <a href="index.html" class="cta-button">Browse All Districts →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Lok Virasat. Preserving India's Cultural Heritage with AI.</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentSpeech = null;
+        let isPlaying = false;
+
+        function playDemoNarration() {
+            const text = document.getElementById('demoText').textContent;
+            const button = document.getElementById('playButton');
+            const indicator = document.getElementById('voiceIndicator');
+            
+            // Check if speech synthesis is supported
+            if (!('speechSynthesis' in window)) {
+                alert('Sorry, your browser does not support text-to-speech.\n\nPlease try:\n• Google Chrome\n• Mozilla Firefox\n• Microsoft Edge\n• Safari');
+                return;
+            }
+            
+            // If already playing, stop it
+            if (isPlaying) {
+                stopDemoNarration();
+                return;
+            }
+            
+            // Create speech synthesis utterance
+            currentSpeech = new SpeechSynthesisUtterance(text);
+            
+            // Configure voice settings for better quality
+            currentSpeech.rate = 0.9; // Slightly slower for clarity
+            currentSpeech.pitch = 1.0;
+            currentSpeech.volume = 1.0;
+            
+            // Try to use a high-quality voice if available
+            const voices = speechSynthesis.getVoices();
+            const preferredVoice = voices.find(voice => 
+                voice.lang.startsWith('en') && 
+                (voice.name.includes('Google') || voice.name.includes('Microsoft') || voice.name.includes('Natural'))
+            ) || voices.find(voice => voice.lang.startsWith('en'));
+            
+            if (preferredVoice) {
+                currentSpeech.voice = preferredVoice;
+                console.log('Using voice:', preferredVoice.name);
+            }
+            
+            // Update UI when speech starts
+            currentSpeech.onstart = function() {
+                isPlaying = true;
+                button.textContent = '⏸️ Stop Narration';
+                button.classList.add('playing');
+                indicator.classList.add('active');
+            };
+            
+            // Update UI when speech ends
+            currentSpeech.onend = function() {
+                isPlaying = false;
+                button.textContent = '🔊 Play AI Voice Narration';
+                button.classList.remove('playing');
+                indicator.classList.remove('active');
+                currentSpeech = null;
+            };
+            
+            // Handle errors
+            currentSpeech.onerror = function(event) {
+                console.error('Speech synthesis error:', event);
+                isPlaying = false;
+                button.textContent = '🔊 Play AI Voice Narration';
+                button.classList.remove('playing');
+                indicator.classList.remove('active');
+                alert('An error occurred during narration. Please try again.');
+            };
+            
+            // Start speaking
+            speechSynthesis.speak(currentSpeech);
+        }
+
+        function stopDemoNarration() {
+            if (currentSpeech) {
+                speechSynthesis.cancel();
+                isPlaying = false;
+                const button = document.getElementById('playButton');
+                const indicator = document.getElementById('voiceIndicator');
+                button.textContent = '🔊 Play AI Voice Narration';
+                button.classList.remove('playing');
+                indicator.classList.remove('active');
+                currentSpeech = null;
+            }
+        }
+
+        // Load voices when they become available
+        if ('speechSynthesis' in window) {
+            speechSynthesis.onvoiceschanged = function() {
+                const voices = speechSynthesis.getVoices();
+                console.log('Available voices:', voices.length);
+            };
+        }
+
+        // Show browser compatibility info on load
+        window.addEventListener('DOMContentLoaded', function() {
+            if (!('speechSynthesis' in window)) {
+                alert('⚠️ Text-to-speech is not supported in your browser.\n\nFor the best experience, please use:\n• Google Chrome\n• Mozilla Firefox\n• Microsoft Edge\n• Safari');
+            }
+        });
+    </script>
+</body>
+</html>

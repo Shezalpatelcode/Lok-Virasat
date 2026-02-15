@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artisan Profile - Lok Virasat</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">Lok Virasat</h1>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="demo.html" class="nav-link">🎙️ AI Voice Demo</a>
+                <a href="artisan-register.html" class="nav-link">Register as Artisan</a>
+                <a href="#" class="nav-link">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Breadcrumb -->
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="index.html">Home</a> / 
+                <a href="#" id="districtLink">District</a> / 
+                <span>Artisan Profile</span>
+            </nav>
+        </div>
+
+        <!-- Success Message -->
+        <section class="success-section" id="successMessage" style="display: none;">
+            <div class="container">
+                <div class="success-card">
+                    <div class="success-icon">✓</div>
+                    <h2>Registration Successful!</h2>
+                    <p>Your artisan profile has been created and is now visible on the platform.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Artisan Profile -->
+        <section class="artisan-profile-section">
+            <div class="container">
+                <div class="artisan-profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <span id="artisanInitials">A</span>
+                        </div>
+                        <div class="profile-header-info">
+                            <h2 id="artisanName" class="profile-name"></h2>
+                            <p id="artisanSkill" class="profile-skill"></p>
+                            <p id="artisanLocation" class="profile-location"></p>
+                        </div>
+                        <div class="profile-badge">
+                            <span class="badge">Registered Artisan</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-content">
+                        <div class="profile-section">
+                            <h3 class="profile-section-title">About the Craft</h3>
+                            <p id="artisanDescription" class="profile-text"></p>
+                        </div>
+
+                        <div class="profile-section" id="familySection" style="display: none;">
+                            <h3 class="profile-section-title">Family Tradition</h3>
+                            <p id="artisanFamily" class="profile-text"></p>
+                        </div>
+
+                        <div class="profile-section" id="experienceSection" style="display: none;">
+                            <h3 class="profile-section-title">Experience</h3>
+                            <p id="artisanExperience" class="profile-text"></p>
+                        </div>
+
+                        <div class="profile-section">
+                            <h3 class="profile-section-title">Contact Information</h3>
+                            <div class="contact-info">
+                                <p id="artisanPhone"><strong>Phone:</strong> <span></span></p>
+                                <p id="artisanEmail" style="display: none;"><strong>Email:</strong> <span></span></p>
+                            </div>
+                            <p class="contact-note">
+                                <small>💡 Contact this artisan to learn more about their traditional craft</small>
+                            </p>
+                        </div>
+
+                        <div class="profile-section visibility-info">
+                            <h3 class="profile-section-title">Visibility & Recognition</h3>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <span class="info-icon">🌐</span>
+                                    <p>Your profile is now visible to cultural enthusiasts worldwide</p>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-icon">🏛️</span>
+                                    <p>Potential linkage with government artisan welfare schemes</p>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-icon">📦</span>
+                                    <p>Opportunities for cultural export programs</p>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-icon">📚</span>
+                                    <p>Contribution to cultural heritage documentation</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-actions">
+                            <a href="index.html" class="action-button primary">Explore More Districts</a>
+                            <a href="artisan-register.html" class="action-button secondary">Register Another Artisan</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Lok Virasat. Preserving India's Cultural Heritage.</p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="artisan-profile.js"></script>
+</body>
+</html>
