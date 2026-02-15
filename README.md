@@ -40,7 +40,6 @@ This prototype demonstrates the user interface and navigation flow for Lok Viras
 
 ## File Structure
 
-```
 lok-virasat-prototype/
 ├── index.html              # Homepage
 ├── demo.html               # AI Voice Demo page
